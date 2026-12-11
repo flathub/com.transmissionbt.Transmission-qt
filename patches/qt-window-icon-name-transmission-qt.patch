@@ -1,0 +1,46 @@
+Fix the malformed window icon
+
+---
+
+LLM Slop 
+
+Look up the window icon by the Flatpak app ID
+
+The Qt client looks up its window icon in the icon theme as
+"transmission". That name is never installed: CMake installs the icon
+as "transmission-qt", and the Flatpak manifest renames it to the app ID
+(rename-icon), "com.transmissionbt.Transmission-qt". Flatpak only
+exports icon names that start with the app ID, so no other name is
+visible to the compositor either.
+
+Because the lookup fails, the app falls back to the embedded
+:/icons/transmission.svg. That icon has no theme name, so on Wayland
+Qt sends it to the compositor as a raw pixel buffer
+(xdg-toplevel-icon). On KDE Plasma (KWin) this buffer arrives
+corrupted: the pixel values suggest the alpha is applied twice
+(premultiplied twice) and the channels overflow. The result is
+cyan/black fringes on the anti-aliased edges and a blurry, downscaled
+icon. The same SVG looks correct under X11 and when it is loaded by
+name.
+
+Looking the icon up by the app ID makes Qt find it in the theme, so
+only the icon name is sent and the compositor renders the SVG itself.
+
+This is a Flatpak-side workaround. The underlying pixel-buffer
+corruption on Wayland (Qt or KWin) is not addressed here.
+
+---
+
+diff --git a/qt/Application.cc b/qt/Application.cc
+index 6ae8378a3..ccbb639c4 100644
+--- a/qt/Application.cc
++++ b/qt/Application.cc
+@@ -100,7 +100,7 @@ void initUnits()
+ [[nodiscard]] auto makeWindowIcon()
+ {
+     // first, try to load it from the system theme
+-    if (auto icon = QIcon::fromTheme(QStringLiteral("transmission")); !icon.isNull())
++    if (auto icon = QIcon::fromTheme(QStringLiteral("com.transmissionbt.Transmission-qt")); !icon.isNull())
+     {
+         return icon;
+     }

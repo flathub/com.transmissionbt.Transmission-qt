@@ -1,4 +1,4 @@
-app-id: com.transmissionbt.Transmission-qt
+id: com.transmissionbt.Transmission-qt
 runtime: org.kde.Platform
 runtime-version: '6.11'
 sdk: org.kde.Sdk
@@ -83,6 +83,9 @@ modules:
           tag-query: .tag_name
           version-query: .name
           timestamp-query: .published_at
+
+      - type: patch
+        path: patches/qt-window-icon-name-transmission-qt.patch
 
       - type: file
         path: com.transmissionbt.Transmission-qt.metainfo.xml
