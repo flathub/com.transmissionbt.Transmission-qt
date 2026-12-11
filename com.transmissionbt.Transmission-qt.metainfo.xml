@@ -46,8 +46,8 @@
   <screenshots>
     <screenshot type="default">
       <!-- TODO: Update with a Qt screenshot -->
-      <image type="source">https://raw.githubusercontent.com/transmission/transmission/main/gtk/screenshots/a.png</image>
-      <caption>Main window, showing an ongoing download of Fedora Workstation</caption>
+      <image type="source">https://raw.githubusercontent.com/flathub/com.transmissionbt.Transmission-qt/e2cdd03cdd546bf0df88c30f952434aebe540149/data/transmission-qt.png</image>
+      <caption>Main window, showing an ongoing download of Fedora KDE Desktop</caption>
     </screenshot>
   </screenshots>
   <releases>
